@@ -264,7 +264,7 @@ function renderMuscles() {
   const rows = list.map(function (id) {
     const e = EX[id];
     return '<div class="ex">' +
-      '<div class="ex-head"><div class="ex-name">' + e.n + '</div><div class="ex-q">' + qty(id) + '</div></div>' +
+      '<div class="ex-head">' + figSVG(id, 'sm') + '<div class="ex-name">' + e.n + '</div><div class="ex-q">' + qty(id) + '</div></div>' +
       (e.c && e.c.length ? '<ul class="cues">' + e.c.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>' : '') +
       (e.e ? '<div class="easy">أسهل: ' + e.e + '</div>' : '') +
     '</div>';
@@ -352,11 +352,13 @@ function buildSteps(spec) {
   const steps = [];
   const warm = spec.warm !== false;
   const cool = spec.cool !== false;
-  if (warm) WARMUP.forEach(function (w) { steps.push({ kind: 'work', ex: w.ex, v: w.v, set: 1, of: 1, phase: 'تسخين' }); });
+  if (warm) WARMUP.forEach(function (w) { steps.push({ kind: 'work', ex: w.ex, v: w.v, t: exOf(w.ex).t, set: 1, of: 1, phase: 'تسخين' }); });
   const main = spec.main;
   main.forEach(function (row, ri) {
+    const exDef = exOf(row.ex);
+    const v = (row.v != null) ? row.v : exDef.v;   // القيمة من تعريف التمرين لو الجلسة مبعتتهاش
     for (let s = 1; s <= row.sets; s++) {
-      steps.push({ kind: 'work', ex: row.ex, v: row.v, set: s, of: row.sets, phase: 'التمرين' });
+      steps.push({ kind: 'work', ex: row.ex, v: v, t: exDef.t, set: s, of: row.sets, phase: 'التمرين' });
       const isLastSet = (s === row.sets);
       const isLastEx = (ri === main.length - 1);
       if (!(isLastEx && isLastSet)) {
@@ -365,7 +367,7 @@ function buildSteps(spec) {
       }
     }
   });
-  if (cool) COOLDOWN.forEach(function (w) { steps.push({ kind: 'work', ex: w.ex, v: w.v, set: 1, of: 1, phase: 'تهدئة' }); });
+  if (cool) COOLDOWN.forEach(function (w) { steps.push({ kind: 'work', ex: w.ex, v: w.v, t: exOf(w.ex).t, set: 1, of: 1, phase: 'تهدئة' }); });
   return steps;
 }
 
@@ -504,7 +506,7 @@ function renderSession() {
   let target;
   if (isRest) {
     target = 'بعد كده: ' + exOf(s.nextEx).n + ' · مجموعة ' + s.nextSet + ' من ' + s.nextOf;
-  } else if (e.t === 't') {
+  } else if (s.t === 't') {
     target = s.v + ' ثانية' + (s.of > 1 ? ' · مجموعة ' + s.set + ' من ' + s.of : '');
   } else {
     target = s.v + ' تكرار' + (s.of > 1 ? ' · مجموعة ' + s.set + ' من ' + s.of : '');
@@ -514,7 +516,7 @@ function renderSession() {
     : (e.c && e.c[0] ? e.c[0] : '');
   const cue2 = (!isRest && e.c && e.c[1]) ? e.c[1] : '';
   const nextTxt = nextStep
-    ? (nextStep.kind === 'rest' ? 'راحة ' + nextStep.secs + ' ثانية' : exOf(nextStep.ex).n + ' · ' + (exOf(nextStep.ex).t === 't' ? nextStep.v + ' ث' : nextStep.v + ' تكرار'))
+    ? (nextStep.kind === 'rest' ? 'راحة ' + nextStep.secs + ' ثانية' : exOf(nextStep.ex).n + ' · ' + (nextStep.t === 't' ? nextStep.v + ' ث' : nextStep.v + ' تكرار'))
     : 'آخر حاجة';
 
   $('#session').innerHTML =
@@ -522,6 +524,7 @@ function renderSession() {
       '<button class="icon-btn s-close" data-act="ask-end" aria-label="إنهاء التمرين">✕</button></div>' +
     '<div class="s-progress"><i style="width:' + pct + '%"></i></div>' +
     '<div class="s-body' + (SES.paused ? ' s-paused' : '') + '">' +
+      (isRest ? '' : '<div class="s-fig">' + figSVG(s.ex) + '</div>') +
       '<div class="s-name">' + name + '</div>' +
       '<div class="s-target">' + target + '</div>' +
       '<div class="s-ring">' +
@@ -537,6 +540,7 @@ function renderSession() {
       '<button class="btn ghost" data-act="skip">' + (isRest ? 'ابدأ اللي بعده' : 'تخطي') + '</button>' +
       (isRest ? '' : '<button class="btn gold span2" data-act="done-set">' + (e.t === 't' ? 'خلصت بدري' : 'خلصت المجموعة') + '</button>') +
     '</div>';
+  $('#session').classList.toggle('paused', !!SES.paused);
   paintTime();
 }
 
@@ -593,7 +597,7 @@ function specForDay(day, week) {
     name: week.title + ' · ' + day.name,
     pday: day.id,
     rest: week.rest,
-    main: day.main.map(function (r) { return { ex: r[0], sets: r[1] }; })
+    main: day.main.map(function (r) { return { ex: r[0], sets: r[1], v: exOf(r[0]).v }; })
   };
 }
 function specQuick() {
@@ -603,7 +607,7 @@ function specQuick() {
     rest: QUICK.rest,
     warm: false,
     cool: false,
-    main: QUICK.main.map(function (r) { return { ex: r[0], sets: 1 }; })
+    main: QUICK.main.map(function (r) { return { ex: r[0], sets: 1, v: exOf(r[0]).v }; })
   };
 }
 function specGroup(gid) {
@@ -614,7 +618,7 @@ function specGroup(gid) {
     name: 'تمرين ' + gname,
     pday: null,
     rest: 45,
-    main: pick.map(function (id) { return { ex: id, sets: 2 }; })
+    main: pick.map(function (id) { return { ex: id, sets: 2, v: exOf(id).v }; })
   };
 }
 function findDay(id) {
@@ -737,6 +741,7 @@ function boot() {
     window.__installPrompt = e;
   });
   document.addEventListener('visibilitychange', function () {
+    document.body.classList.toggle('doc-hidden', document.visibilityState !== 'visible');
     if (document.visibilityState === 'visible' && !$('#session').hidden) requestWakeLock();
   });
 }

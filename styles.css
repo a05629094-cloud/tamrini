@@ -339,3 +339,167 @@ html[data-theme="dark"] .toast{background:var(--green-2);color:#08170F}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* ---------- رسومات التمارين (مجسم بلا وش) ---------- */
+.fig{display:block;width:100%;height:auto;overflow:hidden}
+.fig .limb{stroke:var(--green-2);stroke-width:6.2;stroke-linecap:round;fill:none}
+.fig .torso{stroke:var(--green-2);stroke-width:10;stroke-linecap:round;fill:none;opacity:.92}
+.fig .head{fill:var(--green-2);opacity:.92}
+.fig .j,.fig .a,.fig .bob,.fig .body,.fig .torso-g{transform-box:view-box}
+.fig .j.arm-l{transform-origin:43px 30px}
+.fig .j.arm-r{transform-origin:57px 30px}
+.fig .j.leg-l{transform-origin:45px 70px}
+.fig .j.leg-r{transform-origin:55px 70px}
+.fig .torso-g{transform-origin:50px 70px}
+.fig .bob,.fig .body{transform-origin:50px 70px}
+.fig .j.arm-l .a{transform-origin:43px 30px}
+.fig .j.arm-r .a{transform-origin:57px 30px}
+.fig .j.leg-l .a{transform-origin:45px 70px}
+.fig .sh-l,.fig .sh-l-in{transform-origin:42px 93px}
+.fig .sh-r,.fig .sh-r-in{transform-origin:58px 93px}
+.fig .j.leg-r .a{transform-origin:55px 70px}
+.fig .a,.fig .b,.fig .bob,.fig .torso-g{animation-duration:2.4s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.fig.sm{height:58px;width:auto;max-width:88px;flex:0 0 auto;margin-inline-end:6px}
+.s-fig{display:flex;justify-content:center;align-items:center;height:min(27vh,180px);max-width:82vw;margin:6px auto 0;flex:0 0 auto}
+.s-fig .fig{height:100%;width:auto;max-width:100%}
+#session.paused .fig .a,#session.paused .fig .bob,#session.paused .fig .torso-g{animation-play-state:paused}
+body.doc-hidden .fig .a,body.doc-hidden .fig .bob,body.doc-hidden .fig .torso-g{animation-play-state:paused}
+
+/* الوضعيات */
+.pose-plank .body{transform:rotate(-70deg) translate(-6px,10px)}
+.pose-plank .j.arm-l,.pose-plank .j.arm-r{transform:rotate(70deg)}
+.pose-plank .j.leg-l,.pose-plank .j.leg-r{transform:rotate(-2deg)}
+.pose-lie .body{transform:rotate(-90deg) translate(-2px,8px)}
+.pose-lie .j.arm-l,.pose-lie .j.arm-r{transform:rotate(88deg)}
+.pose-quad .body{transform:rotate(-58deg) translate(-2px,8px)}
+.pose-quad .j.arm-l,.pose-quad .j.arm-r{transform:rotate(58deg)}
+.pose-quad .j.leg-l,.pose-quad .j.leg-r{transform:rotate(-58deg)}
+.pose-side .body{transform:rotate(-90deg) translate(-2px,6px)}
+.pose-side .j.arm-l{transform:rotate(90deg)}
+.pose-side .j.arm-r{transform:rotate(40deg)}
+.pose-sit .body{transform:translateY(6px)}
+.pose-sit .j.leg-l{transform:rotate(-76deg)}
+.pose-sit .j.leg-r{transform:rotate(-76deg)}
+.pose-sit .sh-l-in{transform:rotate(76deg)}
+.pose-sit .sh-r-in{transform:rotate(76deg)}
+.pose-pike .body{transform:rotate(-42deg) translate(0,8px)}
+.pose-pike .j.arm-l,.pose-pike .j.arm-r{transform:rotate(42deg)}
+.pose-kneel .body{transform:translateY(14px) rotate(-8deg)}
+.pose-kneel .j.leg-l,.pose-kneel .j.leg-r{transform:rotate(-96deg)}
+
+/* الحركات */
+@keyframes fig-squat{0%,100%{transform:translateY(0)}45%{transform:translateY(15px)}}
+@keyframes fig-squat-leg{0%,100%{transform:rotate(0)}45%{transform:rotate(14deg)}}
+@keyframes fig-arm-front{0%,100%{transform:rotate(0)}45%{transform:rotate(-72deg)}}
+.anim-squat .bob{animation-name:fig-squat}
+.anim-squat .j.leg-l .a,.anim-squat .j.leg-r .a{animation-name:fig-squat-leg}
+@keyframes fig-knee-l{0%,100%{transform:rotate(0)}45%{transform:rotate(20deg)}}
+@keyframes fig-knee-r{0%,100%{transform:rotate(0)}45%{transform:rotate(-20deg)}}
+.anim-squat .sh-l-in{animation-name:fig-knee-l}
+.anim-squat .sh-r-in{animation-name:fig-knee-r}
+.anim-squat .j.arm-l .a,.anim-squat .j.arm-r .a{animation-name:fig-arm-front}
+
+@keyframes fig-lower{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.anim-pushup .bob{animation-name:fig-lower;animation-duration:1.8s}
+.anim-pushup .j.arm-l .a,.anim-pushup .j.arm-r .a{animation-name:fig-bend-elbow;animation-duration:1.8s}
+@keyframes fig-bend-elbow{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+
+@keyframes fig-march-l{0%,100%{transform:rotate(0)}50%{transform:rotate(-42deg)}}
+@keyframes fig-march-r{0%,100%{transform:rotate(0)}50%{transform:rotate(42deg)}}
+.anim-march .j.leg-l .a{animation-name:fig-march-l;animation-duration:1.1s}
+.anim-march .j.leg-r .a{animation-name:fig-march-r;animation-duration:1.1s}
+.anim-march .j.arm-l .a{animation-name:fig-march-r;animation-duration:1.1s}
+.anim-march .j.arm-r .a{animation-name:fig-march-l;animation-duration:1.1s}
+
+@keyframes fig-jack-arm{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-160deg)}}
+@keyframes fig-jack-leg{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
+.anim-jack .j.arm-l .a{animation-name:fig-jack-arm;animation-duration:1.2s}
+.anim-jack .j.arm-r .a{animation-name:fig-jack-arm;animation-duration:1.2s;animation-direction:reverse}
+.anim-jack .j.leg-l .a{animation-name:fig-jack-leg;animation-duration:1.2s}
+.anim-jack .j.leg-r .a{animation-name:fig-jack-leg;animation-duration:1.2s;animation-direction:reverse}
+.anim-jack .bob{animation-name:fig-calf;animation-duration:1.2s}
+
+@keyframes fig-calf{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.anim-calf .bob{animation-name:fig-calf;animation-duration:1.4s}
+
+@keyframes fig-crunch{0%,100%{transform:rotate(0)}50%{transform:rotate(-34deg)}}
+.anim-crunch .torso-g{animation-name:fig-crunch;animation-duration:2s}
+.anim-crunch .j.arm-l .a,.anim-crunch .j.arm-r .a{animation-name:fig-crunch;animation-duration:2s}
+.anim-crunch .sh-l-in{animation-name:fig-knee-l;animation-duration:2s}
+.anim-crunch .sh-r-in{animation-name:fig-knee-r;animation-duration:2s}
+
+@keyframes fig-bridge{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.anim-bridge .bob{animation-name:fig-bridge;animation-duration:2.2s}
+
+@keyframes fig-superman-arm{0%,100%{transform:rotate(88deg)}50%{transform:rotate(40deg)}}
+@keyframes fig-superman-leg{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+.anim-superman .j.arm-l .a,.anim-superman .j.arm-r .a{animation-name:fig-superman-arm;animation-duration:2.2s}
+.anim-superman .j.leg-l .a,.anim-superman .j.leg-r .a{animation-name:fig-superman-leg;animation-duration:2.2s}
+
+@keyframes fig-birddog-arm{0%,100%{transform:rotate(0)}50%{transform:rotate(-84deg)}}
+@keyframes fig-birddog-leg{0%,100%{transform:rotate(0)}50%{transform:rotate(70deg)}}
+.anim-birddog .j.arm-l .a{animation-name:fig-birddog-arm;animation-duration:2.4s}
+.anim-birddog .j.leg-r .a{animation-name:fig-birddog-leg;animation-duration:2.4s}
+
+@keyframes fig-climber{0%,100%{transform:rotate(0)}50%{transform:rotate(62deg)}}
+.anim-climber .j.leg-l .a{animation-name:fig-climber;animation-duration:.9s}
+.anim-climber .j.leg-r .a{animation-name:fig-climber;animation-duration:.9s;animation-direction:reverse}
+
+@keyframes fig-lunge{0%,100%{transform:rotate(0)}50%{transform:rotate(46deg)}}
+.anim-lunge .j.leg-l .a{animation-name:fig-lunge;animation-duration:2.4s}
+.anim-lunge .j.leg-r .a{animation-name:fig-lunge;animation-duration:2.4s;animation-direction:reverse}
+.anim-lunge .bob{animation-name:fig-squat;animation-duration:2.4s}
+
+@keyframes fig-deadbug{0%,100%{transform:rotate(0)}50%{transform:rotate(58deg)}}
+.anim-deadbug .j.arm-l .a{animation-name:fig-deadbug;animation-duration:2.6s}
+.anim-deadbug .j.leg-r .a{animation-name:fig-deadbug;animation-duration:2.6s}
+
+@keyframes fig-legraise{0%,100%{transform:rotate(0)}50%{transform:rotate(-62deg)}}
+.anim-legraise .j.leg-l .a,.anim-legraise .j.leg-r .a{animation-name:fig-legraise;animation-duration:2.6s}
+
+@keyframes fig-bicycle-l{0%,100%{transform:rotate(0)}50%{transform:rotate(70deg)}}
+.anim-bicycle .j.leg-l .a{animation-name:fig-bicycle-l;animation-duration:1.2s}
+.anim-bicycle .j.leg-r .a{animation-name:fig-bicycle-l;animation-duration:1.2s;animation-direction:reverse}
+.anim-bicycle .j.arm-l .a,.anim-bicycle .j.arm-r .a{animation-name:fig-bicycle-l;animation-duration:1.2s}
+
+@keyframes fig-taps{0%,100%{transform:rotate(0)}50%{transform:rotate(-70deg)}}
+.anim-taps .j.arm-l .a{animation-name:fig-taps;animation-duration:1.6s}
+.anim-taps .j.arm-r .a{animation-name:fig-taps;animation-duration:1.6s;animation-direction:reverse}
+
+@keyframes fig-kick{0%,100%{transform:rotate(0)}50%{transform:rotate(64deg)}}
+.anim-kick .j.leg-r .a{animation-name:fig-kick;animation-duration:2.2s}
+
+@keyframes fig-burpee{0%,100%{transform:translateY(0)}30%{transform:translateY(18px)}60%{transform:translateY(18px)}}
+.anim-burpee .bob{animation-name:fig-burpee;animation-duration:2.6s}
+.anim-burpee .j.arm-l .a,.anim-burpee .j.arm-r .a{animation-name:fig-arm-front;animation-duration:2.6s}
+
+@keyframes fig-crawl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.anim-crawl .bob{animation-name:fig-crawl;animation-duration:1.6s}
+.anim-crawl .j.arm-l .a{animation-name:fig-taps;animation-duration:1.6s}
+.anim-crawl .j.arm-r .a{animation-name:fig-taps;animation-duration:1.6s;animation-direction:reverse}
+
+@keyframes fig-catcow{0%,100%{transform:rotate(0)}50%{transform:rotate(10deg)}}
+.anim-catcow .torso-g{animation-name:fig-catcow;animation-duration:3s}
+
+@keyframes fig-inchworm{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.anim-inchworm .bob{animation-name:fig-inchworm;animation-duration:3s}
+
+@keyframes fig-stretch-arm{0%,100%{transform:rotate(0)}50%{transform:rotate(-46deg)}}
+.anim-stretch-arm .j.arm-l .a{animation-name:fig-stretch-arm;animation-duration:3.4s}
+
+@keyframes fig-stretch-leg{0%,100%{transform:rotate(0)}50%{transform:rotate(34deg)}}
+.anim-stretch-leg .j.leg-r .a{animation-name:fig-stretch-leg;animation-duration:3.4s}
+
+@keyframes fig-arms-up{0%,100%{transform:rotate(0)}50%{transform:rotate(-150deg)}}
+.anim-arms-up .j.arm-l .a,.anim-arms-up .j.arm-r .a{animation-name:fig-arms-up;animation-duration:3s}
+
+@keyframes fig-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.anim-breathe .bob{animation-name:fig-breathe;animation-duration:5s}
+.anim-swimmers .j.arm-l .a{animation-name:fig-taps;animation-duration:1.8s}
+.anim-swimmers .j.arm-r .a{animation-name:fig-taps;animation-duration:1.8s;animation-direction:reverse}
+.anim-swimmers .j.leg-l .a{animation-name:fig-superman-leg;animation-duration:1.8s}
+.anim-swimmers .j.leg-r .a{animation-name:fig-superman-leg;animation-duration:1.8s;animation-direction:reverse}
+
+@media (prefers-reduced-motion:reduce){
+  .fig .a,.fig .bob,.fig .torso-g{animation:none!important}
+}
