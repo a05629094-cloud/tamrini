@@ -1,5 +1,5 @@
 /* تمريني — service worker (offline first) */
-const CACHE = 'tamrini-v1';
+const CACHE = 'tamrini-v2';
 const FILES = [
   './',
   'index.html',
@@ -7,8 +7,11 @@ const FILES = [
   'app.js',
   'data.js',
   'manifest.webmanifest',
-  'icon-192.png',
-  'icon-512.png'
+  'icon-192-logo.png',
+  'icon-512-logo.png',
+  'icon-maskable-512.png',
+  'apple-touch-icon.png',
+  'favicon-32.png'
 ];
 
 self.addEventListener('install', function (e) {
