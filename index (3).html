@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تمريني — تمارين لياقة في البيت من غير أدوات</title>
+<meta name="description" content="تمريني: برنامج تمارين لياقة بدنية في البيت للمبتدئين، من غير أدوات ومن غير نت. خطة ٤ أسابيع، جلسة متابعة بالتايمر، واختيار عضلة، ومتابعة تقدمك.">
+<meta name="theme-color" content="#FAF6EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="تمريني">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="icon" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!--
+  مكان اللوجو (Logo slot)
+  ------------------------
+  الأيقونة الحالية (icon-192.png / icon-512.png) شكل مؤقت (placeholder) لحد ما علي يبعت اللوجو بتاعه.
+  لما اللوجو يوصل: استبدل الملفين بنفس الاسمين، وحدّث icon-source.svg لو حبيت.
+  لو عايز لوجو في الهيدر جنب الاسم: شيل hidden من العنصر اللي تحت وحط مسار الصورة في src.
+-->
+<header class="topbar">
+  <div class="brand">
+    <img id="brandMark" class="brand-mark" src="icon-192.png" alt="تمريني" width="40" height="40">
+    <h1 class="brand-name">تمريني</h1>
+  </div>
+  <div class="top-actions">
+    <button id="soundBtn" class="icon-btn" type="button" aria-label="تشغيل أو قفل الصوت" aria-pressed="true"></button>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="الوضع الليلي" aria-pressed="false"></button>
+  </div>
+</header>
+
+<main id="main">
+  <section id="view-home" class="view" aria-label="الرئيسية"></section>
+  <section id="view-plan" class="view" aria-label="البرنامج" hidden></section>
+  <section id="view-muscles" class="view" aria-label="اختار عضلة" hidden></section>
+  <section id="view-progress" class="view" aria-label="تقدّمي" hidden></section>
+</main>
+
+<nav class="tabbar" aria-label="التنقل">
+  <button class="tab is-active" data-view="home" type="button"><span class="tab-ico"></span><span>الرئيسية</span></button>
+  <button class="tab" data-view="plan" type="button"><span class="tab-ico"></span><span>البرنامج</span></button>
+  <button class="tab" data-view="muscles" type="button"><span class="tab-ico"></span><span>اختار عضلة</span></button>
+  <button class="tab" data-view="progress" type="button"><span class="tab-ico"></span><span>تقدّمي</span></button>
+</nav>
+
+<div id="session" class="session" hidden aria-live="polite"></div>
+<div id="sheet" class="sheet-wrap" hidden></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
